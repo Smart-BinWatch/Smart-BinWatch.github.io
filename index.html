@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>BinWatch — Smart Dustbin Monitor</title>
+<meta name="description" content="Live fleet status for smart solar-powered dustbins — fill level, battery and location, updated in real time." />
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#1B1F22" />
+<link rel="apple-touch-icon" href="icons/icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="BinWatch" />
+<link rel="icon" href="icons/icon-192.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="hazard-topline" aria-hidden="true"></div>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div class="brand-text">
+      <span class="brand-name">BINWATCH</span>
+      <span class="brand-sub">SMART DUSTBIN NETWORK</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <button id="installBtn" class="install-btn" hidden>Install app</button>
+    <div class="conn-pill" id="connPill">
+      <span class="conn-dot" id="connDot"></span>
+      <span id="connLabel">CONNECTING</span>
+      <span class="conn-time" id="connTime"></span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-stripes" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">LIVE FLEET STATUS</p>
+    <h1 class="hero-title">Every bin,<br>watched in real time.</h1>
+    <div class="readouts" id="readouts">
+      <div class="readout">
+        <span class="readout-value" id="statTotal">–</span>
+        <span class="readout-label">Bins tracked</span>
+      </div>
+      <div class="readout readout--mint">
+        <span class="readout-value" id="statAvailable">–</span>
+        <span class="readout-label">Available</span>
+      </div>
+      <div class="readout readout--orange">
+        <span class="readout-value" id="statFull">–</span>
+        <span class="readout-label">Full</span>
+      </div>
+      <div class="readout">
+        <span class="readout-value" id="statBattery">–</span>
+        <span class="readout-label">Avg. battery</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="content">
+  <div class="filter-bar" role="tablist" aria-label="Filter bins by status">
+    <button class="chip is-active" data-filter="ALL" role="tab" aria-selected="true">All</button>
+    <button class="chip" data-filter="AVAILABLE" role="tab" aria-selected="false">Available</button>
+    <button class="chip" data-filter="FULL" role="tab" aria-selected="false">Full</button>
+    <button class="chip" data-filter="LOW_BATTERY" role="tab" aria-selected="false">Low battery</button>
+  </div>
+
+  <div id="grid" class="grid" aria-live="polite">
+    <!-- skeletons injected by JS while loading -->
+  </div>
+
+  <p id="emptyState" class="empty-state" hidden>No bins match this filter right now.</p>
+</main>
+
+<footer class="app-footer">
+  <p>BinWatch reads live sensor data from the Automated Dustbin System Firebase project.</p>
+</footer>
+
+<!-- Detail panel (opens on card tap) -->
+<div class="detail-backdrop" id="detailBackdrop" hidden>
+  <div class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <button class="detail-close" id="detailClose" aria-label="Close">✕</button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

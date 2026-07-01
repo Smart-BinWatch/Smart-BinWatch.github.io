@@ -1,0 +1,16 @@
+{
+  "name": "BinWatch — Smart Dustbin Monitor",
+  "short_name": "BinWatch",
+  "description": "Live status board for smart solar-powered dustbins: fill level, battery and location, updated in real time.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#1B1F22",
+  "theme_color": "#1B1F22",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
